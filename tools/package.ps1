@@ -36,7 +36,7 @@ try {
     [IO.Compression.ZipFile]::CreateFromDirectory($stage,$zip,[IO.Compression.CompressionLevel]::Optimal,$true)
     & .\tools\check-package.ps1 -Zip $zip -Version $version
     $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
-    [IO.File]::WriteAllText("$zip.sha256","$hash  $name.zip" + [Environment]::NewLine,[Text.Encoding]::ASCII)
+    [IO.File]::WriteAllText("$zip.sha256","$hash  $name.zip`n",[Text.Encoding]::ASCII)
     Copy-Item -LiteralPath $zip,"$zip.sha256" -Destination $release -Force
     Write-Output "$release\$name.zip  sha256 $hash"
 } finally {

@@ -23,6 +23,6 @@ The script builds RelWithDebInfo, runs CTest, extracts the archive and checks it
 
 The [workflow](.github/workflows/build.yml) builds main, pull requests, manual runs and version tags. It retains the ZIP with checksum and a separate symbols artifact for 14 days. The tag must match the CMake project version and suffix. Use `-Tag v0.1.0-alpha` locally to check it.
 
-Release creation is off by default. With the repository variable `REQUIEMBOT_RELEASES=enabled`, a matching tag push verifies the checksum and creates a draft prerelease for review. Existing releases are never overwritten. There is no automatic public publishing.
+Pushing a new matching version tag automatically publishes the tested ZIP and SHA-256 file on GitHub after checksum verification. Versions below 1.0 and tags with a suffix such as `v0.1.0-alpha` are public prereleases. Other versions are stable releases. Branch pushes, tag updates and manual runs do not publish. Existing releases are never overwritten.
 
 See the [project index](Documentation/readme.md), [roadmap](Documentation/roadmap.md), [license](LICENSE) and [notices](NOTICE.md).

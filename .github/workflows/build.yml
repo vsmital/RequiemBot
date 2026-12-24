@@ -48,7 +48,7 @@ jobs:
           retention-days: 14
 
   release:
-    if: github.event_name == 'push' && github.ref_type == 'tag' && vars.REQUIEMBOT_RELEASES == 'enabled'
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.event.created
     needs: build
     runs-on: ubuntu-24.04
     permissions:
@@ -58,7 +58,8 @@ jobs:
         with:
           name: requiembot-${{ github.sha }}
           path: dist
-      - name: Verify and create draft prerelease
+      - name: Verify and publish release
+        shell: bash
         working-directory: dist
         env:
           GH_TOKEN: ${{ github.token }}
@@ -66,5 +67,7 @@ jobs:
         run: |
           file="requiembot-$TAG-win32.zip"
           sha256sum --check "$file.sha256"
+          flags=()
+          case "$TAG" in v0.*|*-*) flags+=(--prerelease) ;; esac
           gh release create "$TAG" "$file" "$file.sha256" --repo "$GITHUB_REPOSITORY" \
-            --verify-tag --draft --prerelease --title "RequiemBot $TAG" --generate-notes
+            --verify-tag --title "RequiemBot $TAG" --generate-notes "${flags[@]}"
