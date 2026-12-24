@@ -25,6 +25,12 @@ jobs:
         run: python tools/check-docs.py
       - name: Test release handling
         run: python -m unittest discover -s tests -p test_publish.py
+      - name: Check package version overrides
+        shell: powershell
+        run: |
+          foreach ($tag in 'v0.1.2-alpha','v1.2.3-rc.1','v1.2.3') {
+            if ((& .\tools\package-version.ps1 -Tag $tag) -cne $tag) { throw "Version mismatch for $tag" }
+          }
       - name: Build, test and verify the x86 player ZIP
         shell: powershell
         env:

@@ -1,12 +1,7 @@
 param([string]$Tag = '')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$cmake = Get-Content -LiteralPath "$root/CMakeLists.txt" -Raw
-if ($cmake -notmatch 'project\(requiembot VERSION (\d+\.\d+\.\d+) ') { throw 'Missing version' }
-$version = 'v' + $Matches[1]
-if ($cmake -notmatch 'set\(REQUIEMBOT_SUFFIX "(-[a-z0-9.]+)?"\)') { throw 'Missing suffix' }
-$version += $Matches[1]
-if ($Tag -and $Tag -cne $version) { throw "Expected tag $version" }
+$version = & "$PSScriptRoot/package-version.ps1" -Tag $Tag
 
 Push-Location $root
 $prior = $env:REQUIEMBOT_BUILD_DIR

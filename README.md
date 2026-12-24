@@ -1,6 +1,6 @@
 # RequiemBot
 
-Windows x86 bots for private local deathmatch in Requiem: Avenging Angel. The v0.1.0-alpha launcher supports playing DM1 against one to four bots and watching four bots on DM1 through DM7. Bots fight, use powers, collect supplies and learn routes between matches.
+Windows x86 bots for private local deathmatch in Requiem: Avenging Angel. The launcher supports playing DM1 against one to four bots and watching four bots on DM1 through DM7. Bots fight, use powers, collect supplies and learn routes between matches.
 
 ## Play
 
@@ -21,8 +21,8 @@ The script builds RelWithDebInfo, runs CTest, extracts the archive and checks it
 
 ## GitHub Actions
 
-The [workflow](.github/workflows/build.yml) builds main, pull requests, manual runs and version tags. It retains the ZIP with checksum and a separate symbols artifact for 14 days. The tag must match the CMake project version and suffix. Use `-Tag v0.1.0-alpha` locally to check it.
+The [workflow](.github/workflows/build.yml) builds main, pull requests, manual runs and version tags. It retains the ZIP with checksum and a separate symbols artifact for 14 days. Tagged builds use the Git tag as the package version. Untagged builds use the CMake version and suffix. To test a release locally, append `-Tag v0.1.2-alpha` to the packaging command above.
 
-Pushing a new matching version tag automatically publishes the tested ZIP and SHA-256 file on GitHub after checksum verification. Versions below 1.0 and tags with a suffix such as `v0.1.0-alpha` are public prereleases. Other versions are stable releases. Branch pushes, tag updates and manual runs do not publish. If the release already exists, the workflow preserves its notes and status, uploads only missing files and stops on conflicting checksums.
+Push a new tag such as `v1.2.3` or `v1.2.3-rc.1` to publish the tested ZIP and SHA-256 file after checksum verification. Versions below 1.0 and tags with a suffix are public prereleases. Other versions are stable releases. Branch pushes, tag updates and manual runs do not publish. If the release already exists, the workflow preserves its notes and status, uploads only missing files and stops on conflicting checksums.
 
 See the [project index](Documentation/readme.md), [roadmap](Documentation/roadmap.md), [license](LICENSE) and [notices](NOTICE.md).

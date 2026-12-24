@@ -8,7 +8,7 @@ import subprocess
 
 
 def publish(repo, tag, run=subprocess.run):
-    if not re.fullmatch(r'v\d+\.\d+\.\d+(?:-[a-z0-9.]+)?', tag):
+    if not re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+(?:-[a-z0-9]+(?:\.[a-z0-9]+)*)?', tag):
         raise ValueError('Invalid version tag')
     archive = Path(f'requiembot-{tag}-win32.zip')
     checksum = Path(f'{archive}.sha256')

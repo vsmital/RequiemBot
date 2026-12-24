@@ -16,6 +16,9 @@ try {
 } finally { $archive.Dispose() }
 $dir = Join-Path (Split-Path -Parent $Zip) ('unpacked ' + [guid]::NewGuid().ToString('N'))
 [IO.Compression.ZipFile]::ExtractToDirectory($Zip,$dir)
+if ((Get-Content -LiteralPath "$dir/$name/README.txt" -First 1) -cne "RequiemBot $Version for Windows x86") {
+    throw 'Packaged README version does not match the archive'
+}
 $launcher = "$dir/$name/requiembot-launch.exe"
 $ini = "$dir/$name/requiembot.ini"
 $original = [IO.File]::ReadAllText($ini)
