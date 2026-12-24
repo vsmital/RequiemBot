@@ -1,0 +1,17 @@
+vendor/
+build/
+out/
+__pycache__/
+*.pyc
+dm-test/
+dm-client/
+*.mpc
+*.jam
+*.waypoints
+*.dmp
+*.exe
+*.dll
+*.pdb
+*.zip
+requiembot.ini
+!package/requiembot.ini
